@@ -23,6 +23,7 @@ class Workspace:
         self.config_path = Path(config_file).expanduser().resolve()
         self.config_dict = extract_config_values(self.config_path)
         self.categories = self.config_dict.get("categories", [])
+        self.results_include = self.config_dict.get("results_include", [])
         self.path = self.resolve_workspace_dir()
         self.name = self.path.name
         self.results_path = self.path / "results"
