@@ -101,7 +101,12 @@ def upsetplot_fig(
         mutation_matrix[wt_category_name] = ~mutation_matrix[bool_cols].any(axis=1)
         if not mutation_matrix[wt_category_name].any():
             mutation_matrix.drop(columns=wt_category_name, inplace=True)
-        
+
+        ############################
+        # Remove columns without any positives
+        ############################
+        mutation_matrix = mutation_matrix.loc[:, mutation_matrix.any()]
+    
         ############################
         # Handle empty/single-category
         ############################
@@ -127,6 +132,7 @@ def upsetplot_fig(
                 transform=ax.transAxes,
             )
             ax.axis("off")
+            return fig
         
         if combinations_only:
             unique_combo_muts = {mut for combo in combinations.values() for mut in combo}
@@ -210,7 +216,6 @@ def upsetplot_fig(
         # Convert to upset format and create upset object
         ############################
         upset_data = up.from_indicators(mutation_matrix)
-
         up_obj = up.UpSet(
             upset_data,
             subset_size="count",
